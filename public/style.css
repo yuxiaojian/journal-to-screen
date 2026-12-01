@@ -115,3 +115,11 @@ body:has(.viewer[open]) { overflow: hidden; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 8px; border-radius: 8px; font: inherit; }
 details { margin: 12px 0; }
 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+
+/* login: show/hide password toggle sits beside the field, outside the label */
+.pw-row { display: flex; gap: 8px; align-items: stretch; }
+.pw-row input { flex: 1 1 auto; min-width: 0; width: auto; }
+form button.pw-toggle, button.pw-toggle { flex: 0 0 44px; width: 44px; min-width: 44px; margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: #fff; color: var(--navy); border-color: #aeb6c1; }
+button.pw-toggle .pw-slash { display: none; }
+button.pw-toggle[aria-pressed="true"] .pw-slash { display: inline; }
+button.pw-toggle[aria-pressed="true"] { background: #e8eef6; border-color: var(--navy); }

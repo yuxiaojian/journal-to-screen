@@ -13,7 +13,7 @@ async function childPage(bb, browser, s, u, ctxOptions = {}) {
   page.on('request', (r) => { if (isUpload(r)) posts.push(r); });
   await page.goto(`${s.base}/login`);
   await page.getByLabel('Username').fill(u.uploader);
-  await page.getByLabel('Password').fill(PASSWORD);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('heading', { name: 'Upload' })).toBeVisible();
   return { page, posts, g };
@@ -243,7 +243,7 @@ test.describe('layout and accessibility', () => {
     const mp = await g.context.newPage();
     await mp.goto(`${s.base}/login`);
     await mp.getByLabel('Username').fill(u.parent1);
-    await mp.getByLabel('Password').fill(PASSWORD);
+    await mp.getByLabel('Password', { exact: true }).fill(PASSWORD);
     await mp.getByRole('button', { name: 'Sign in' }).click();
     await expect(mp.getByRole('heading', { name: 'Inbox' })).toBeVisible();
     expect(await noOverflow(mp)).toBe(true);
@@ -269,7 +269,7 @@ test.describe('layout and accessibility', () => {
       const mp = await g.context.newPage();
       await mp.goto(`${s.base}/login`);
       await mp.getByLabel('Username').fill(u.parent1);
-      await mp.getByLabel('Password').fill(PASSWORD);
+      await mp.getByLabel('Password', { exact: true }).fill(PASSWORD);
       await mp.getByRole('button', { name: 'Sign in' }).click();
       await expect(mp.getByRole('heading', { name: 'Inbox' })).toBeVisible();
       await mp.goto(`${s.base}/uploads/${up.body.id}`);
@@ -306,7 +306,7 @@ test.describe('layout and accessibility', () => {
     g.context.on('page', () => { extraPages += 1; });
     await mp.goto(`${s.base}/login`);
     await mp.getByLabel('Username').fill(u.parent1);
-    await mp.getByLabel('Password').fill(PASSWORD);
+    await mp.getByLabel('Password', { exact: true }).fill(PASSWORD);
     await mp.getByRole('button', { name: 'Sign in' }).click();
     await expect(mp.getByRole('heading', { name: 'Inbox' })).toBeVisible();
     await mp.goto(`${s.base}/uploads/${up.body.id}`);
@@ -366,7 +366,7 @@ test.describe('layout and accessibility', () => {
     page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) cspViolations.push(m.text()); });
     await page.goto(`${s.base}/login`);
     await expect(page.getByLabel('Username')).toBeVisible();
-    await expect(page.getByLabel('Password')).toBeVisible();
+    await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.querySelectorAll('[style]').length)).toBe(0);
     const bg = await page.getByRole('button', { name: 'Sign in' }).evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(bg).toBe('rgb(30, 58, 95)'); // navy from style.css

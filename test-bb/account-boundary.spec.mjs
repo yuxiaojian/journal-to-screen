@@ -6,7 +6,7 @@ const isUpload = (req) => req.method() === 'POST' && new URL(req.url()).pathname
 const photo = async (seed) => ({ name: `p${seed}.png`, mimeType: 'image/png', buffer: await pngPage(seed) });
 async function signIn(page, username) {
   await page.getByLabel('Username').fill(username);
-  await page.getByLabel('Password').fill(PASSWORD);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('heading', { name: 'Upload' })).toBeVisible();
 }
@@ -130,7 +130,7 @@ test.describe('correction network failure', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`${s.base}/login`);
     await page.getByLabel('Username').fill(u.parent1);
-    await page.getByLabel('Password').fill(PASSWORD);
+    await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
     await page.getByRole('button', { name: 'Sign in' }).click();
     await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible();
     await page.goto(`${s.base}/uploads/${up.body.id}`);
