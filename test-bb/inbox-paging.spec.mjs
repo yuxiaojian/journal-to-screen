@@ -18,7 +18,7 @@ test.describe('inbox paging', () => {
     const page = await g.context.newPage();
     await page.goto(`${s.base}/login`);
     await page.getByLabel('Username').fill(u.parent1);
-    await page.getByLabel('Password').fill(PASSWORD);
+    await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
     await page.getByRole('button', { name: 'Sign in' }).click();
     await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible();
     const items = page.locator('.list li');

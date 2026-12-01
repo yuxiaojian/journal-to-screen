@@ -55,6 +55,11 @@
     "reliability › the monthly budget ceiling refuses before any AI call",
     "reliability › a restart mid-reading recovers after the lease, with one result and one push",
     "reliability › an upload that expires before it is read is never sent to the AI",
-    "inbox paging › Show older reaches every page and goes away at the end; a failed load can be retried"
+    "inbox paging › Show older reaches every page and goes away at the end; a failed load can be retried",
+    "login password toggle › starts hidden; the toggle shows and hides it, keeping the typed value and one fixed name",
+    "login password toggle › Space and Enter on the toggle only flip it: no sign-in request; Enter in the field still signs in",
+    "login password toggle › submitting with the password shown sends the right password and hides the field before the request",
+    "login password toggle › a failed sign-in re-renders the field hidden and explains",
+    "login password toggle › on a 320px phone the toggle fits beside the field, is 44px square, shows focus and nothing overflows"
   ]
 }

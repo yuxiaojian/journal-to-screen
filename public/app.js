@@ -50,11 +50,16 @@ const wireLogout = () => { const b = document.getElementById('lo'); if (b) b.onc
 function loginView(msg = '') {
   $(`${header()}<section class="card narrow"><h1>Sign in</h1><form id="f" novalidate>
     <label for="un">Username</label><input id="un" name="username" autocomplete="username" placeholder="Username" required>
-    <label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+    <label for="pw">Password</label><div class="pw-row"><input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" required>
+    <button type="button" class="pw-toggle" id="pwt" aria-pressed="false" aria-controls="pw"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path class="pw-slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="vh">Show password</span></button></div>
     <button class="primary" type="submit">Sign in</button></form><p class="err" role="alert">${esc(msg)}</p></section>`);
+  const pw = document.getElementById('pw'), pwt = document.getElementById('pwt');
+  const hidePw = () => { pw.type = 'password'; pwt.setAttribute('aria-pressed', 'false'); };
+  pwt.onclick = () => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; pwt.setAttribute('aria-pressed', String(show)); };
   document.getElementById('f').onsubmit = async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
+    hidePw(); // synchronously, before the request, so a visible password is never left in the field
     const r = await api('/api/login', { method: 'POST', json: { username: fd.get('username'), password: fd.get('password') } });
     if (!r.ok) return loginView(r.status === 429 ? 'Too many attempts. Wait and retry.' : 'Sign-in failed.');
     go(safeNext(new URLSearchParams(location.search).get('next')) || '/');
